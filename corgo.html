@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get Corgo · Maiden Moon Games</title>
+  <meta name="description" content="Get Corgo: A Corgi Survivors Game on the App Store or Google Play. One price. No ads. No in-app purchases.">
+  <meta property="og:title" content="Corgo: A Corgi Survivors Game">
+  <meta property="og:description" content="A whole pack of very serious corgis guarding the backyard. One price. No ads. No in-app purchases.">
+  <meta property="og:image" content="https://maidenmoongames.com/share.jpg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+  <link rel="apple-touch-icon" href="/icon-180.png">
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    // Sends phones straight to the right store. ?src=ad (or bio, ig, etc.) tags where the visit came from.
+    (function () {
+      var src = (new URLSearchParams(location.search).get("src") || "bio").replace(/[^a-z0-9_-]/gi, "");
+      var ua = navigator.userAgent || "";
+      var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+      var android = /Android/i.test(ua);
+      var appStore = "https://apps.apple.com/app/id6852611258";
+      var play = "https://play.google.com/store/apps/details?id=com.maidenmoongames.corgo&referrer=" +
+        encodeURIComponent("utm_source=tiktok&utm_medium=" + src);
+      window.CORGO = { appStore: appStore, play: play };
+      if (ios) location.replace(appStore);
+      else if (android) location.replace(play);
+    })();
+  </script>
+</head>
+<body>
+<main class="doc">
+  <div class="wrap" style="text-align:center">
+    <img src="/corgo-logo.png" alt="Corgo: A Corgi Survivors Game" width="1048" height="504" style="max-width:420px;width:100%;height:auto">
+    <h1>Get Corgo</h1>
+    <p>A whole pack of very serious corgis guarding the backyard. One price. No ads. No in-app purchases.</p>
+    <div class="pills" style="justify-content:center">
+      <a class="pill live" id="ios" href="https://apps.apple.com/app/id6852611258" rel="noopener">Download on the App Store &rarr;</a>
+      <a class="pill live" id="android" href="https://play.google.com/store/apps/details?id=com.maidenmoongames.corgo" rel="noopener">Get it on Google Play &rarr;</a>
+    </div>
+    <p style="margin-top:2rem"><a href="/">maidenmoongames.com</a></p>
+  </div>
+</main>
+<script>
+  if (window.CORGO) { document.getElementById("ios").href = CORGO.appStore; document.getElementById("android").href = CORGO.play; }
+</script>
+</body>
+</html>
