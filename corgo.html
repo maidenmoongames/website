@@ -5,16 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Get Corgo · Maiden Moon Games</title>
   <meta name="description" content="Get Corgo: A Corgi Survivors Game on the App Store or Google Play. One price. No ads. No in-app purchases.">
+  <meta property="og:type" content="website">
   <meta property="og:title" content="Corgo: A Corgi Survivors Game">
   <meta property="og:description" content="A whole pack of very serious corgis guarding the backyard. One price. No ads. No in-app purchases.">
   <meta property="og:image" content="https://maidenmoongames.com/share.jpg">
+  <meta property="og:url" content="https://maidenmoongames.com/corgo">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
   <link rel="apple-touch-icon" href="/icon-180.png">
   <link rel="stylesheet" href="/style.css">
   <script>
-    // Sends phones straight to the right store. ?src=ad (or bio, ig, etc.) tags where the visit came from.
+    // Phones go straight to the right store. ?src=ad (or bio, ig...) tags where the visit came from.
+    // Add ?stay to the address to see this page on a phone without being sent to the store.
     (function () {
-      var src = (new URLSearchParams(location.search).get("src") || "bio").replace(/[^a-z0-9_-]/gi, "");
+      var q = new URLSearchParams(location.search);
+      var src = (q.get("src") || "bio").replace(/[^a-z0-9_-]/gi, "");
       var ua = navigator.userAgent || "";
       var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
       var android = /Android/i.test(ua);
@@ -22,24 +27,112 @@
       var play = "https://play.google.com/store/apps/details?id=com.maidenmoongames.corgo&referrer=" +
         encodeURIComponent("utm_source=tiktok&utm_medium=" + src);
       window.CORGO = { appStore: appStore, play: play };
+      if (q.has("stay")) return;
       if (ios) location.replace(appStore);
       else if (android) location.replace(play);
     })();
   </script>
+  <style>
+    body { background: var(--night); color: var(--cream); }
+    .get { position: relative; overflow: hidden; min-height: 100vh; display: flex; flex-direction: column; }
+    .get .bg {
+      position: absolute; inset: 0; background: url("/corgo-keyart.webp") center / cover no-repeat;
+      image-rendering: pixelated; opacity: .35; filter: saturate(1.1);
+    }
+    .get .bg::after {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 50% 35%, rgba(29,24,48,.35) 0%, rgba(29,24,48,.85) 55%, var(--night) 100%);
+    }
+    .get .top { position: relative; padding: 18px 0; }
+    .get .top .wrap { display: flex; justify-content: space-between; align-items: center; }
+    .get .top img { height: 48px; width: auto; }
+    .get .top a.home { color: #cfc6de; font-size: 14px; text-decoration: none; letter-spacing: .03em; }
+    .get .top a.home:hover { color: var(--cream); }
+    .get .main { position: relative; flex: 1; display: flex; align-items: center; padding: 24px 0 56px; }
+    .get .card { text-align: center; max-width: 720px; margin: 0 auto; }
+    .get .logo { width: min(440px, 86%); margin: 0 auto 10px; image-rendering: pixelated; filter: drop-shadow(0 10px 24px rgba(0,0,0,.5)); }
+    .get h1 {
+      font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 5vw, 46px); line-height: 1.12;
+      margin: 0 0 14px; letter-spacing: .01em;
+    }
+    .get h1 em { font-style: italic; color: var(--lavender); }
+    .get .lede { color: #d9d2e6; font-size: 18px; max-width: 620px; margin: 0 auto 30px; }
+    .stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+    .store {
+      display: inline-flex; align-items: center; gap: 12px; min-width: 230px; padding: 12px 22px 12px 18px;
+      border-radius: 14px; background: #0d0b14; border: 1px solid rgba(246,238,224,.28); color: var(--cream);
+      text-decoration: none; text-align: left; transition: transform .15s ease, border-color .15s ease, background .15s ease;
+    }
+    .store:hover { transform: translateY(-2px); border-color: var(--lavender); background: #15111f; color: var(--cream); }
+    .store svg { width: 30px; height: 30px; flex: none; }
+    .store small { display: block; font-size: 12px; letter-spacing: .04em; color: #bdb4cc; line-height: 1.2; }
+    .store b { display: block; font-size: 21px; font-weight: 600; line-height: 1.15; letter-spacing: .01em; }
+    .facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 28px 0 0; padding: 0; list-style: none; }
+    .facts li {
+      font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--cream);
+      border: 1px solid rgba(212,133,252,.45); border-radius: 999px; padding: 6px 14px; background: rgba(29,24,48,.5);
+    }
+    .facts li.soon2 { color: var(--lavender); border-style: dashed; }
+    .strip { position: relative; padding: 0 0 56px; }
+    .strip .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .strip img { border-radius: 10px; aspect-ratio: 16 / 9; object-fit: cover; image-rendering: pixelated; box-shadow: 0 14px 36px rgba(0,0,0,.45); }
+    .get .foot { position: relative; text-align: center; padding: 0 0 28px; font-size: 13px; color: #8f86a0; }
+    .get .foot a { color: #cfc6de; }
+    @media (max-width: 700px) {
+      .strip .row { grid-template-columns: 1fr 1fr; }
+      .strip .row img:nth-child(3) { display: none; }
+      .store { min-width: 0; width: 100%; max-width: 320px; }
+    }
+  </style>
 </head>
 <body>
-<main class="doc">
-  <div class="wrap" style="text-align:center">
-    <img src="/corgo-logo.png" alt="Corgo: A Corgi Survivors Game" width="1048" height="504" style="max-width:420px;width:100%;height:auto">
-    <h1>Get Corgo</h1>
-    <p>A whole pack of very serious corgis guarding the backyard. One price. No ads. No in-app purchases.</p>
-    <div class="pills" style="justify-content:center">
-      <a class="pill live" id="ios" href="https://apps.apple.com/app/id6852611258" rel="noopener">Download on the App Store &rarr;</a>
-      <a class="pill live" id="android" href="https://play.google.com/store/apps/details?id=com.maidenmoongames.corgo" rel="noopener">Get it on Google Play &rarr;</a>
+<div class="get">
+  <div class="bg" aria-hidden="true"></div>
+
+  <header class="top">
+    <div class="wrap">
+      <a href="/" aria-label="Maiden Moon Games home"><img src="/logo-horizontal-dark.png" alt="Maiden Moon Games" width="700" height="240"></a>
+      <a class="home" href="/">maidenmoongames.com</a>
     </div>
-    <p style="margin-top:2rem"><a href="/">maidenmoongames.com</a></p>
-  </div>
-</main>
+  </header>
+
+  <main class="main">
+    <div class="wrap card">
+      <img class="logo" src="/corgo-logo.png" alt="Corgo" width="1048" height="504">
+      <h1>A whole pack of <em>very serious</em> corgis.</h1>
+      <p class="lede">Guard the backyard from geese, squirrels, skunks and one very determined mail carrier. Survive 30 minutes of critters, then: bath time.</p>
+
+      <div class="stores">
+        <a class="store" id="ios" href="https://apps.apple.com/app/id6852611258" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.27-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.65zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
+          <span><small>Download on the</small><b>App Store</b></span>
+        </a>
+        <a class="store" id="android" href="https://play.google.com/store/apps/details?id=com.maidenmoongames.corgo" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.2 13.3 12l-9.7 9.8c-.35-.2-.6-.6-.6-1.1V3.3c0-.5.25-.9.6-1.1z"/><path fill="#FBBC04" d="m16.6 15.3-3.3-3.3 3.3-3.3 3.7 2.1c1 .6 1 1.9 0 2.4l-3.7 2.1z"/><path fill="#EA4335" d="M13.3 12 3.6 21.8c.35.2.8.2 1.2 0l11.8-6.5-3.3-3.3z"/><path fill="#4285F4" d="M13.3 12 16.6 8.7 4.8 2.2c-.4-.2-.85-.2-1.2 0L13.3 12z"/></svg>
+          <span><small>Get it on</small><b>Google Play</b></span>
+        </a>
+      </div>
+
+      <ul class="facts">
+        <li>One price</li>
+        <li>No ads</li>
+        <li>No in-app purchases</li>
+        <li>Plays offline</li>
+        <li class="soon2">Steam coming soon</li>
+      </ul>
+    </div>
+  </main>
+
+  <section class="strip">
+    <div class="wrap row">
+      <img src="/shot-09_crowd.webp" alt="Corgo gameplay: a corgi in the backyard surrounded by critters" width="1280" height="720" loading="lazy">
+      <img src="/shot-04_city_ducks.webp" alt="Corgo gameplay on city streets" width="1280" height="720" loading="lazy">
+      <img src="/shot-01_moon_cat_ring.webp" alt="Corgo gameplay on the moon" width="1280" height="720" loading="lazy">
+    </div>
+  </section>
+
+  <footer class="foot">© 2026 Maiden Moon Games LLC · <a href="/privacy-policy">Privacy</a></footer>
+</div>
 <script>
   if (window.CORGO) { document.getElementById("ios").href = CORGO.appStore; document.getElementById("android").href = CORGO.play; }
 </script>
