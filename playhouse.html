@@ -1,0 +1,120 @@
+<!doctype html>
+<!-- Potato's Corgi Playhouse store links page -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get Potato's Corgi Playhouse · Maiden Moon Games</title>
+  <meta name="description" content="Potato's Corgi Playhouse: a cozy corgi playhouse for little ones. No ads, no in-app purchases, no reading needed. Out now on Google Play.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Potato's Corgi Playhouse">
+  <meta property="og:description" content="A cozy corgi playhouse for little ones. No ads, no in-app purchases, no reading needed.">
+  <meta property="og:image" content="https://maidenmoongames.com/playhouse-banner.webp">
+  <meta property="og:url" content="https://maidenmoongames.com/playhouse">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icon-32.png">
+  <link rel="apple-touch-icon" href="/icon-180.png">
+  <link rel="stylesheet" href="/style.css">
+  <script>
+    // Android phones go straight to Google Play. ?src=ad (or bio, ig, fb...) tags where the visit came from.
+    // iPhones stay here until the App Store version is live. Add ?stay to see this page on an Android phone.
+    (function () {
+      var q = new URLSearchParams(location.search);
+      var src = (q.get("src") || "bio").replace(/[^a-z0-9_-]/gi, "");
+      var play = "https://play.google.com/store/apps/details?id=com.maidenmoongames.corgiplayhouse&referrer=" +
+        encodeURIComponent("utm_source=social&utm_medium=" + src);
+      window.PH = { play: play };
+      if (q.has("stay")) return;
+      if (/Android/i.test(navigator.userAgent || "")) location.replace(play);
+    })();
+  </script>
+  <style>
+    .ph { min-height: 100vh; display: flex; flex-direction: column; background:
+      radial-gradient(ellipse at 50% 0%, #fff8ec 0%, var(--cream) 55%, var(--cream-deep) 100%); }
+    .ph .top { padding: 18px 0; }
+    .ph .top .wrap { display: flex; justify-content: space-between; align-items: center; }
+    .ph .top img { height: 46px; width: auto; }
+    .ph .top a.home { color: var(--ink-soft); font-size: 14px; text-decoration: none; letter-spacing: .03em; }
+    .ph .main { flex: 1; padding: 12px 0 40px; }
+    .ph .card { max-width: 760px; margin: 0 auto; text-align: center; }
+    .ph .banner { border-radius: 18px; overflow: hidden; box-shadow: 0 20px 50px rgba(60, 40, 20, .22); margin: 0 auto 30px; }
+    .ph h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 5vw, 48px); line-height: 1.1; margin: 0 0 8px; }
+    .ph .tag { font-family: var(--serif); font-style: italic; color: var(--lavender-deep); font-size: 22px; margin: 0 0 16px; }
+    .ph .lede { color: var(--ink-soft); font-size: 18px; max-width: 600px; margin: 0 auto 28px; }
+    .stores { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+    .store {
+      display: inline-flex; align-items: center; gap: 12px; min-width: 230px; padding: 12px 22px 12px 18px;
+      border-radius: 14px; background: #111; color: #fff; text-decoration: none; text-align: left;
+      transition: transform .15s ease, background .15s ease;
+    }
+    a.store:hover { transform: translateY(-2px); background: var(--night); color: #fff; }
+    .store svg { width: 30px; height: 30px; flex: none; }
+    .store small { display: block; font-size: 12px; letter-spacing: .04em; color: #c9c9c9; line-height: 1.2; }
+    .store b { display: block; font-size: 21px; font-weight: 600; line-height: 1.15; }
+    .store.soon2 { background: transparent; color: var(--ink); border: 2px dashed rgba(138, 79, 179, .5); }
+    .store.soon2 small { color: var(--lavender-deep); }
+    .facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 26px 0 0; padding: 0; list-style: none; }
+    .facts li { font-size: 13px; letter-spacing: .05em; text-transform: uppercase; color: var(--ink);
+      border: 1px solid rgba(138, 79, 179, .4); border-radius: 999px; padding: 6px 14px; background: rgba(255, 255, 255, .5); }
+    .strip { padding: 0 0 48px; }
+    .strip .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .strip img { border-radius: 12px; aspect-ratio: 16 / 9; object-fit: cover; box-shadow: 0 12px 30px rgba(60, 40, 20, .18); }
+    .ph .foot { text-align: center; padding: 0 0 28px; font-size: 13px; color: var(--ink-soft); }
+    @media (max-width: 700px) {
+      .strip .row { grid-template-columns: 1fr 1fr; }
+      .strip .row img:nth-child(3) { display: none; }
+      .store { min-width: 0; width: 100%; max-width: 320px; }
+    }
+  </style>
+</head>
+<body>
+<div class="ph">
+  <header class="top">
+    <div class="wrap">
+      <a href="/" aria-label="Maiden Moon Games home"><img src="/logo-horizontal.png" alt="Maiden Moon Games" width="900" height="284"></a>
+      <a class="home" href="/">maidenmoongames.com</a>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="wrap card">
+      <div class="banner"><img src="/playhouse-banner.webp" alt="Potato the corgi in front of a cozy dollhouse" width="1024" height="500"></div>
+      <h1>Potato's Corgi Playhouse</h1>
+      <p class="tag">A cozy playhouse for little ones.</p>
+      <p class="lede">Knit sweaters for animal friends, pour the tea, match the socks Potato stole, give him a bubble bath and tuck him in for bed. No losing, no timers, no reading needed.</p>
+
+      <div class="stores">
+        <a class="store" id="android" href="https://play.google.com/store/apps/details?id=com.maidenmoongames.corgiplayhouse" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34A853" d="M3.6 2.2 13.3 12l-9.7 9.8c-.35-.2-.6-.6-.6-1.1V3.3c0-.5.25-.9.6-1.1z"/><path fill="#FBBC04" d="m16.6 15.3-3.3-3.3 3.3-3.3 3.7 2.1c1 .6 1 1.9 0 2.4l-3.7 2.1z"/><path fill="#EA4335" d="M13.3 12 3.6 21.8c.35.2.8.2 1.2 0l11.8-6.5-3.3-3.3z"/><path fill="#4285F4" d="M13.3 12 16.6 8.7 4.8 2.2c-.4-.2-.85-.2-1.2 0L13.3 12z"/></svg>
+          <span><small>GET IT ON</small><b>Google Play</b></span>
+        </a>
+        <span class="store soon2">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.6c-.02-2.3 1.88-3.4 1.96-3.46-1.07-1.56-2.73-1.78-3.32-1.8-1.41-.14-2.76.83-3.48.83-.72 0-1.82-.81-3-.79-1.54.02-2.96.9-3.76 2.27-1.6 2.78-.41 6.9 1.15 9.16.76 1.1 1.67 2.34 2.86 2.3 1.15-.05 1.58-.74 2.97-.74 1.38 0 1.77.74 2.98.72 1.23-.02 2.01-1.12 2.76-2.23.87-1.28 1.23-2.52 1.25-2.58-.03-.01-2.4-.92-2.42-3.65zM14.1 5.86c.63-.77 1.06-1.83.94-2.89-.91.04-2.02.61-2.67 1.37-.58.67-1.1 1.76-.96 2.8 1.02.08 2.06-.52 2.69-1.28z"/></svg>
+          <span><small>COMING SOON TO THE</small><b>App Store</b></span>
+        </span>
+      </div>
+
+      <ul class="facts">
+        <li>No ads</li>
+        <li>No in-app purchases</li>
+        <li>No reading needed</li>
+        <li>Plays offline</li>
+      </ul>
+    </div>
+  </main>
+
+  <section class="strip">
+    <div class="wrap row">
+      <img src="/ph-sweaters.webp" alt="Knitting a sweater for an animal friend" width="1280" height="720" loading="lazy">
+      <img src="/ph-bath.webp" alt="Bubble bath time" width="1280" height="720" loading="lazy">
+      <img src="/ph-bedtime.webp" alt="Tucking Potato in at bedtime" width="1280" height="720" loading="lazy">
+    </div>
+  </section>
+
+  <footer class="foot">© 2026 Maiden Moon Games LLC · <a href="/privacy-policy">Privacy</a></footer>
+</div>
+<script>
+  if (window.PH) document.getElementById("android").href = PH.play;
+</script>
+</body>
+</html>
